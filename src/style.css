@@ -6,3 +6,19 @@
 /* Ten-letter puzzle layout */
 .tiles,.slots{flex-wrap:wrap}
 @media(max-width:760px){.puzzle-card{padding:18px 12px}.tiles,.slots{gap:5px}.tiles button{width:38px;height:42px}.slots button{width:38px;height:44px}}
+
+/* Clear feedback for every hidden-object tap */
+.hotspot{transition:transform .22s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;transform:translate(-50%,-50%) scale(1);z-index:2}
+.hotspot.done{animation:correct-pop .38s ease-out both;z-index:3}
+.hotspot.wrong{border:3px solid #ff6464;background:#ff343455;box-shadow:0 0 22px #ff4544aa;animation:wrong-fade .85s ease-out both;z-index:4}
+.hotspot.wrong svg{color:#fff}
+@keyframes correct-pop{0%{transform:translate(-50%,-50%) scale(1)}55%{transform:translate(-50%,-50%) scale(1.13)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes wrong-fade{0%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}55%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.swipe-notice{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:2px 0 10px;border:1px solid #d9b87e88;border-radius:7px;background:linear-gradient(100deg,#4a351d,#2b2118);color:#f3dfb9;font-size:11px;line-height:1.5;box-shadow:0 0 18px #d5a65320}
+.swipe-notice>svg{flex:none;color:#f2cf8b;animation:swipe-nudge 1.5s ease-in-out infinite}
+.swipe-notice b{display:block;color:#ffdc9d;font-size:10px;letter-spacing:.7px;margin-bottom:2px}
+.swipe-notice u{text-underline-offset:2px;font-weight:700}
+@keyframes swipe-nudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}
+.letters-row>span small{display:block;color:#9b8973;font-size:7px;letter-spacing:1px;margin-top:4px}
+@media(max-width:760px){.swipe-notice{font-size:10px;padding:10px}.swipe-notice b{font-size:9px}.hotspot{min-width:22px;min-height:22px}}
+@media(prefers-reduced-motion:reduce){.hotspot,.swipe-notice>svg{animation:none!important;transition:none!important}}
