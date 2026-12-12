@@ -36,3 +36,43 @@
 .page-scroll-control:active:not(:disabled){transform:scale(.96)}
 @media(max-width:760px){.page-scroll-controls{right:12px;bottom:16px;gap:8px}.page-scroll-control{width:132px;min-height:46px;padding:11px 8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.page-scroll-control{transition:none}}
+
+
+/* Found-object feedback: show only a compact check at the hotspot centre. */
+.hotspot:hover,
+.hotspot:focus,
+.hotspot:focus-visible {
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.hotspot.done,
+.hotspot.done:hover,
+.hotspot.done:focus,
+.hotspot.done:focus-visible {
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  animation: none !important;
+}
+.hotspot.done svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px !important;
+  height: 14px !important;
+  padding: 2px !important;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #279b58;
+  color: #fff;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 1px 3px #000b);
+}
+@media (max-width: 760px) {
+  .hotspot.done svg { width: 13px !important; height: 13px !important; padding: 2px !important; }
+}
