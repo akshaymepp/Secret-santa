@@ -76,3 +76,37 @@
 @media (max-width: 760px) {
   .hotspot.done svg { width: 13px !important; height: 13px !important; padding: 2px !important; }
 }
+
+/* Responsive object targets: invisible hit areas, with a compact centred success tick. */
+.scene-stage { position: relative; }
+.hotspot,
+.hotspot:hover,
+.hotspot:focus,
+.hotspot:focus-visible,
+.hotspot.done,
+.hotspot.done:hover,
+.hotspot.done:focus,
+.hotspot.done:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.hotspot { padding: 0; }
+.hotspot.done svg {
+  width: 13px !important;
+  height: 13px !important;
+  padding: 2px !important;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #279b58;
+  color: #fff;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 1px 3px #000b);
+}
+@media (max-width: 760px) {
+  .hotspot.done svg { width: 12px !important; height: 12px !important; padding: 2px !important; }
+}

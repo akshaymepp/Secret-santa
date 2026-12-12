@@ -8,14 +8,16 @@ function shuffleList(list){const shuffled=[...list];for(let i=shuffled.length-1;
 function shuffleLetters(list){let shuffled=shuffleList(list);if(shuffled.map(v=>v.letter).join('')==='AKSHAYM'){[shuffled[0],shuffled[1]]=[shuffled[1],shuffled[0]];}return shuffled;}
 function shuffleClues(list){const shuffled=shuffleList(list);if(shuffled.map(v=>v.id).join(',')===list.map(v=>v.id).join(',')){[shuffled[0],shuffled[1]]=[shuffled[1],shuffled[0]];}return shuffled;}
 
+// Hotspot centres are measured against the original bedroom image (1448 × 1086).
+// Percentage positioning keeps them aligned when the image scales on phones and desktops.
 const items=[
-{id:'alarm',name:'Alarm clock',letter:'A',clue:'I sit beside the bed and wake you up every morning. What am I?',x:15,y:55,w:8,h:12},
-{id:'keyboard',name:'Keyboard',letter:'K',clue:'I have many keys, but I cannot unlock a door. What am I?',x:66,y:55,w:25,h:9},
-{id:'speaker',name:'Speaker',letter:'S',clue:'I play music and make sounds louder without singing myself. What am I?',x:67,y:47,w:8,h:13},
-{id:'headphones',name:'Headphones',letter:'H',clue:'You wear me over your ears to listen privately. What am I?',x:33,y:25,w:9,h:13},
-{id:'apple',name:'Apple',letter:'A',clue:'I am a crunchy fruit, often red or green. What am I?',x:82,y:51,w:7,h:9},
-{id:'mug',name:'Coffee mug',letter:'M',clue:'I hold a hot drink and have a handle. What am I?',x:56,y:49,w:7,h:10},
-{id:'trophy',name:'Trophy',letter:'Y',clue:'I am a shiny prize given to a winner. What am I?',x:28,y:12,w:8,h:13}
+{id:'alarm',name:'Alarm clock',letter:'A',clue:'I sit beside the bed and wake you up every morning. What am I?',x:13.8,y:50.6,w:5.0,h:7.5},
+{id:'keyboard',name:'Keyboard',letter:'K',clue:'I have many keys, but I cannot unlock a door. What am I?',x:67.3,y:47.8,w:11.5,h:6.0},
+{id:'speaker',name:'Speaker',letter:'S',clue:'I play music and make sounds louder without singing myself. What am I?',x:63.1,y:39.1,w:5.5,h:7.5},
+{id:'headphones',name:'Headphones',letter:'H',clue:'You wear me over your ears to listen privately. What am I?',x:30.0,y:22.3,w:6.0,h:7.0},
+{id:'apple',name:'Apple',letter:'A',clue:'I am a crunchy fruit, often red or green. What am I?',x:81.9,y:46.3,w:5.0,h:6.5},
+{id:'mug',name:'Coffee mug',letter:'M',clue:'I hold a hot drink and have a handle. What am I?',x:58.8,y:45.0,w:4.0,h:6.0},
+{id:'trophy',name:'Trophy',letter:'Y',clue:'I am a prize awarded to the winner of a competition. What am I?',x:31.2,y:8.1,w:4.5,h:7.0}
 ];
 function App(){
 const [atTop,setAtTop]=useState(true),[atBottom,setAtBottom]=useState(false),[scrollDirection,setScrollDirection]=useState('down'),[isPageScrolling,setIsPageScrolling]=useState(false);
