@@ -29,3 +29,13 @@
 .attention-notice strong{color:#ffdc9d;font-size:10px;letter-spacing:1.1px}
 .attention-notice span{color:#e8d7bd}
 @media(max-width:760px){.attention-notice{margin:14px 0 17px;padding:12px 13px;font-size:11px}.attention-notice strong{font-size:9px}}
+
+/* Vertical room exploration with a direction cue that flips at the bottom. */
+.scene-wrap{position:relative;}
+.scene{height:52vh;min-height:300px;max-height:560px;overflow:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-color:#bd965b #171411;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.scene-stage{position:relative;width:100%;min-width:0;}
+.scene-stage img{display:block;width:100%;height:auto;}
+.scroll-cue{position:absolute;right:14px;bottom:14px;z-index:8;border:1px solid #f0cf91;border-radius:999px;padding:10px 15px;background:linear-gradient(120deg,#f2d69c,#bd8c48);color:#26190e;font:700 12px 'DM Sans',sans-serif;box-shadow:0 4px 18px #0009;cursor:pointer;animation:cue-bob 1.5s ease-in-out infinite;}
+@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:760px){.scene{height:52vh;min-height:300px;max-height:480px}.scene-stage{min-width:680px}.scroll-cue{right:10px;bottom:10px;padding:9px 13px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
