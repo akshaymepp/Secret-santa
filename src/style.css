@@ -30,8 +30,9 @@
 .attention-notice span{color:#e8d7bd}
 @media(max-width:760px){.attention-notice{margin:14px 0 17px;padding:12px 13px;font-size:11px}.attention-notice strong{font-size:9px}}
 
-/* Floating whole-page scroll control */
-.page-scroll-control{position:fixed;right:max(18px,calc((100vw - 1180px)/2 + 24px));bottom:22px;z-index:50;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;border:1px solid #f2d69c;border-radius:999px;background:linear-gradient(135deg,#f2d69c,#bd8c48);color:#26190e;font:700 13px 'DM Sans',sans-serif;box-shadow:0 6px 24px #0008;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
-.page-scroll-control:active{transform:scale(.96)}
-@media(max-width:760px){.page-scroll-control{right:16px;bottom:18px;padding:12px 15px;font-size:12px}}
+/* Floating whole-page scroll controls */
+.page-scroll-controls{position:fixed;right:max(18px,calc((100vw - 1180px)/2 + 24px));bottom:22px;z-index:50;display:flex;gap:10px;align-items:center}
+.page-scroll-control{width:142px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border:1px solid #f2d69c;border-radius:999px;background:linear-gradient(135deg,#f2d69c,#bd8c48);color:#26190e;font:700 13px 'DM Sans',sans-serif;box-shadow:0 6px 24px #0008;cursor:pointer;transition:transform .2s ease,opacity .2s ease,filter .2s ease}
+.page-scroll-control:active:not(:disabled){transform:scale(.96)}
+@media(max-width:760px){.page-scroll-controls{right:12px;bottom:16px;gap:8px}.page-scroll-control{width:132px;min-height:46px;padding:11px 8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.page-scroll-control{transition:none}}
