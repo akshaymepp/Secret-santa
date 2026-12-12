@@ -16,14 +16,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Find and extract ZIP safely
+        shell: bash
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
+          set -e
 
-          if [ -z "$ZIP_FILE" ]; then
+          ZIP_FILES=($(find . -maxdepth 1 -type f -iname '*.zip'))
+
+          if [ ${#ZIP_FILES[@]} -eq 0 ]; then
             echo "ERROR: No ZIP file found!"
             exit 1
           fi
 
+          if [ ${#ZIP_FILES[@]} -gt 1 ]; then
+            echo "ERROR: Multiple ZIP files found. Keep only one ZIP in the repository root."
+            exit 1
+          fi
+
+          ZIP_FILE="${ZIP_FILES[0]}"
           echo "Found ZIP: $ZIP_FILE"
 
           STAGE_DIR="/tmp/secret-santa-stage"
@@ -32,28 +41,45 @@ jobs:
 
           unzip -o "$ZIP_FILE" -d "$STAGE_DIR"
 
-          PROJECT_DIR="$STAGE_DIR/secret-santa-premium"
+          # Automatically find the folder containing package.json
+          PACKAGE_FILES=$(find "$STAGE_DIR" -name package.json -type f)
 
-          if [ ! -f "$PROJECT_DIR/package.json" ]; then
-            echo "ERROR: package.json not found!"
+          if [ -z "$PACKAGE_FILES" ]; then
+            echo "ERROR: package.json not found in ZIP!"
             exit 1
           fi
+
+          if [ "$(echo "$PACKAGE_FILES" | wc -l)" -ne 1 ]; then
+            echo "ERROR: Multiple package.json files found. Cannot identify project folder."
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$PACKAGE_FILES")
+
+          echo "Detected project folder: $PROJECT_DIR"
 
           echo "ZIP_FILE=$ZIP_FILE" >> "$GITHUB_ENV"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Replace old project files
+        shell: bash
         run: |
+          set -e
+
           rsync -av --delete \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='*.zip' \
             "$PROJECT_DIR/" ./
 
+          echo "Project files replaced successfully!"
+
       - name: Delete ZIP and temporary files
         run: |
           rm -f "$ZIP_FILE"
           rm -rf /tmp/secret-santa-stage
+
+          echo "ZIP and temporary files deleted!"
 
       - name: Commit and push changes
         run: |
@@ -62,7 +88,7 @@ jobs:
 
           git add -A
 
-          git commit -m "Replace project with latest Secret Santa ZIP" \
+          git commit -m "Update Secret Santa project from ZIP" \
             || echo "No changes to commit"
 
           git push
