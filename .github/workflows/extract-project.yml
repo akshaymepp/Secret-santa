@@ -1,0 +1,38 @@
+name: Extract Secret Santa React project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          set -e
+          mkdir -p /tmp/secret-santa-project
+          unzip -q secret-santa-premium-react.zip -d /tmp/secret-santa-project
+
+          PROJECT_DIR="/tmp/secret-santa-project/secret-santa-premium"
+
+          test -f "$PROJECT_DIR/package.json"
+          test -d "$PROJECT_DIR/src"
+          test -d "$PROJECT_DIR/public"
+
+          cp -a "$PROJECT_DIR/." .
+          rm secret-santa-premium-react.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Secret Santa React project"
+          git push
