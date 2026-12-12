@@ -1,5 +1,10 @@
 # Secret Santa — Name Reveal Game
 
-A React + Vite hidden-object game. Install dependencies with `npm install`, start locally with `npm run dev`, and create a production build with `npm run build`.
+A React + Vite hidden-object game.
 
-The room image is in `public/bedroom.png`. The seven collected letters form `AKSHAYM`; users must arrange them before revealing the name.
+- Seven hidden objects and seven shuffled letters forming AKSHAYM.
+- Original bedroom artwork restored as `public/bedroom.jpg`.
+- Full webpage vertical scrolling with automatic scroll-up/scroll-down indicator.
+- Horizontal room-image scrolling retained.
+
+Install dependencies with `npm install`, start locally with `npm run dev`, and create a production build with `npm run build`.
