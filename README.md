@@ -1,10 +1,20 @@
-# Secret Santa — Name Reveal Game
+# Secret Santa Mystery
 
-A React + Vite hidden-object game.
+A mobile-first React + Vite hidden-object game with a realistic bedroom scene, clue-by-clue discovery, collected letters, and a final name puzzle.
 
-- Seven hidden objects and seven shuffled letters forming AKSHAYM.
-- Original bedroom artwork restored as `public/bedroom.jpg`.
-- Full webpage vertical scrolling with automatic scroll-up/scroll-down indicator.
-- Horizontal room-image scrolling retained.
+## Run locally
 
-Install dependencies with `npm install`, start locally with `npm run dev`, and create a production build with `npm run build`.
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+Deploy the project to Vercel with framework preset **Vite**, build command `npm run build`, and output directory `dist`.
+
+The six answers are Alarm clock, Keys, Speaker, Headphones, Apple, and Yo-yo; their first letters can be arranged to spell AKSHAY.
