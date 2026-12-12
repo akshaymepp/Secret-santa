@@ -110,3 +110,9 @@
 @media (max-width: 760px) {
   .hotspot.done svg { width: 12px !important; height: 12px !important; padding: 2px !important; }
 }
+
+/* Only the object matching the current clue is interactive. */
+.hotspot:disabled:not(.done) { pointer-events: none; cursor: default; }
+.hotspot:disabled:not(.done):hover,
+.hotspot:disabled:not(.done):focus,
+.hotspot:disabled:not(.done):focus-visible { border-color: transparent !important; background: transparent !important; box-shadow: none !important; outline: none !important; }
