@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find and extract ZIP
+      - name: Find and extract ZIP safely
         run: |
           ZIP_FILE=$(find . -maxdepth 1 -type f \
             -iname '*secret-santa-premium*.zip' | head -n 1)
@@ -26,15 +26,27 @@ jobs:
           fi
 
           echo "Found ZIP: $ZIP_FILE"
-          echo "ZIP_FILE=$ZIP_FILE" >> "$GITHUB_ENV"
 
-          mkdir extracted
-          unzip -o "$ZIP_FILE" -d extracted
+          STAGE_DIR="/tmp/secret-santa-stage"
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR"
 
-          if [ ! -d extracted/secret-santa-premium ]; then
-            echo "ERROR: Project folder not found inside ZIP!"
+          unzip -o "$ZIP_FILE" -d "$STAGE_DIR"
+
+          PROJECT_DIR="$STAGE_DIR/secret-santa-premium"
+
+          if [ ! -d "$PROJECT_DIR" ]; then
+            echo "ERROR: secret-santa-premium folder not found!"
             exit 1
           fi
+
+          if [ ! -f "$PROJECT_DIR/package.json" ]; then
+            echo "ERROR: package.json missing!"
+            exit 1
+          fi
+
+          echo "ZIP_FILE=$ZIP_FILE" >> "$GITHUB_ENV"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
       - name: Replace old project files
         run: |
@@ -44,13 +56,17 @@ jobs:
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='*.zip' \
-            extracted/secret-santa-premium/ ./
+            "$PROJECT_DIR/" ./
 
-      - name: Delete uploaded ZIP and temporary files
+          echo "Project replacement completed!"
+
+      - name: Delete ZIP and temporary files
         run: |
-          echo "Deleting uploaded ZIP..."
+          echo "Removing uploaded ZIP..."
           rm -f "$ZIP_FILE"
-          rm -rf extracted
+
+          echo "Removing temporary files..."
+          rm -rf /tmp/secret-santa-stage
 
       - name: Commit and push changes
         run: |
@@ -59,7 +75,8 @@ jobs:
 
           git add -A
 
-          git commit -m "Update Secret Santa project from uploaded ZIP" \
+          git commit -m "Replace project with latest Secret Santa ZIP" \
             || echo "No changes to commit"
 
           git push
+          
