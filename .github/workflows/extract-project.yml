@@ -17,11 +17,10 @@ jobs:
 
       - name: Find and extract ZIP safely
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -type f \
-            -iname '*secret-santa-premium*.zip' | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: No matching ZIP file found!"
+            echo "ERROR: No ZIP file found!"
             exit 1
           fi
 
@@ -35,13 +34,8 @@ jobs:
 
           PROJECT_DIR="$STAGE_DIR/secret-santa-premium"
 
-          if [ ! -d "$PROJECT_DIR" ]; then
-            echo "ERROR: secret-santa-premium folder not found!"
-            exit 1
-          fi
-
           if [ ! -f "$PROJECT_DIR/package.json" ]; then
-            echo "ERROR: package.json missing!"
+            echo "ERROR: package.json not found!"
             exit 1
           fi
 
@@ -50,22 +44,15 @@ jobs:
 
       - name: Replace old project files
         run: |
-          echo "Replacing existing project..."
-
           rsync -av --delete \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='*.zip' \
             "$PROJECT_DIR/" ./
 
-          echo "Project replacement completed!"
-
       - name: Delete ZIP and temporary files
         run: |
-          echo "Removing uploaded ZIP..."
           rm -f "$ZIP_FILE"
-
-          echo "Removing temporary files..."
           rm -rf /tmp/secret-santa-stage
 
       - name: Commit and push changes
