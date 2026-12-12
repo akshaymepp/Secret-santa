@@ -15,37 +15,43 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find and extract Secret Santa ZIP
+      - name: Find and extract ZIP
         run: |
           ZIP_FILE=$(find . -maxdepth 1 -type f \
             -iname '*secret-santa-premium*.zip' | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
-            echo "No ZIP file containing secret-santa-premium found!"
+            echo "ERROR: No secret-santa-premium ZIP found!"
             exit 1
           fi
 
-          echo "Found ZIP: $ZIP_FILE"
+          echo "Found: $ZIP_FILE"
 
           mkdir -p extracted
           unzip -o "$ZIP_FILE" -d extracted
 
-          echo "Extraction completed successfully!"
+          if [ ! -d extracted/secret-santa-premium ]; then
+            echo "ERROR: secret-santa-premium folder not found inside ZIP!"
+            exit 1
+          fi
 
-      - name: Commit extracted project
+      - name: Delete old project and replace with new project
+        run: |
+          echo "Deleting old committed project..."
+          rm -rf secret-santa-premium
+
+          echo "Copying new project..."
+          cp -r extracted/secret-santa-premium .
+
+      - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if [ -d extracted/secret-santa-premium ]; then
-            rm -rf secret-santa-premium
-            cp -r extracted/secret-santa-premium .
-          else
-            echo "Expected secret-santa-premium folder not found!"
-            exit 1
-          fi
+          git add -A secret-santa-premium
 
-          git add secret-santa-premium
-          git commit -m "Update Secret Santa React project" || echo "No changes to commit"
+          git commit -m "Replace Secret Santa project with latest ZIP" \
+            || echo "No changes to commit"
+
           git push
           
