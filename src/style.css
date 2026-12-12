@@ -22,3 +22,10 @@
 .letters-row>span small{display:block;color:#9b8973;font-size:7px;letter-spacing:1px;margin-top:4px}
 @media(max-width:760px){.swipe-notice{font-size:10px;padding:10px}.swipe-notice b{font-size:9px}.hotspot{min-width:22px;min-height:22px}}
 @media(prefers-reduced-motion:reduce){.hotspot,.swipe-notice>svg{animation:none!important;transition:none!important}}
+
+
+/* Important read-first notice on the intro screen */
+.attention-notice{display:flex;flex-direction:column;gap:7px;margin:18px 0 20px;padding:14px 16px;border:1px solid #e0b86b;border-left:4px solid #f0c879;border-radius:8px;background:linear-gradient(110deg,#49331d,#251b14);box-shadow:0 6px 22px #0005;color:#f5e5c8;font-size:12px;line-height:1.65}
+.attention-notice strong{color:#ffdc9d;font-size:10px;letter-spacing:1.1px}
+.attention-notice span{color:#e8d7bd}
+@media(max-width:760px){.attention-notice{margin:14px 0 17px;padding:12px 13px;font-size:11px}.attention-notice strong{font-size:9px}}
