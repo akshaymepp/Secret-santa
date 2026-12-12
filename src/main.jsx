@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useState,useEffect,useRef}from'react';
 import{createRoot}from'react-dom/client';
 import{motion,AnimatePresence}from'framer-motion';
 import{Gift,Search,Check,Volume2,VolumeX,ArrowRight,RotateCcw,Sparkles,MoveHorizontal}from'lucide-react';
