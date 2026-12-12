@@ -21,37 +21,45 @@ jobs:
             -iname '*secret-santa-premium*.zip' | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: No secret-santa-premium ZIP found!"
+            echo "ERROR: No matching ZIP file found!"
             exit 1
           fi
 
-          echo "Found: $ZIP_FILE"
+          echo "Found ZIP: $ZIP_FILE"
+          echo "ZIP_FILE=$ZIP_FILE" >> "$GITHUB_ENV"
 
-          mkdir -p extracted
+          mkdir extracted
           unzip -o "$ZIP_FILE" -d extracted
 
           if [ ! -d extracted/secret-santa-premium ]; then
-            echo "ERROR: secret-santa-premium folder not found inside ZIP!"
+            echo "ERROR: Project folder not found inside ZIP!"
             exit 1
           fi
 
-      - name: Delete old project and replace with new project
+      - name: Replace old project files
         run: |
-          echo "Deleting old committed project..."
-          rm -rf secret-santa-premium
+          echo "Replacing existing project..."
 
-          echo "Copying new project..."
-          cp -r extracted/secret-santa-premium .
+          rsync -av --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='*.zip' \
+            extracted/secret-santa-premium/ ./
+
+      - name: Delete uploaded ZIP and temporary files
+        run: |
+          echo "Deleting uploaded ZIP..."
+          rm -f "$ZIP_FILE"
+          rm -rf extracted
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add -A secret-santa-premium
+          git add -A
 
-          git commit -m "Replace Secret Santa project with latest ZIP" \
+          git commit -m "Update Secret Santa project from uploaded ZIP" \
             || echo "No changes to commit"
 
           git push
-          
